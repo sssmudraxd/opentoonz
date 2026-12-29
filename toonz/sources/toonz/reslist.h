@@ -36,7 +36,7 @@ public:
     std::string m_name;
     int m_xres, m_yres;
     double m_fx, m_fy; /*- カメラサイズ -*/
-    std::string m_xoffset,
+    int m_xoffset,
         m_yoffset; /*- オフセット（単位付の文字列として保存） -*/
     double m_ar;
     Res()
@@ -46,10 +46,10 @@ public:
         , m_ar(0)
         , m_fx(0)
         , m_fy(0)
-        , m_xoffset("")
-        , m_yoffset("") {}
+        , m_xoffset(0)
+        , m_yoffset(0) {}
     Res(std::string name, int xres, int yres, double ar, double fx = 0,
-        double fy = 0, std::string xoffset = 0, std::string yoffset = 0)
+        double fy = 0, int xoffset = 0, int yoffset = 0)
         : m_name(name)
         , m_xres(xres)
         , m_yres(yres)
@@ -79,8 +79,8 @@ public:
   const Res *getRes(const std::string &name) const;
 
   const Res *add(std::string name, int xres, int yres, double ar, double fx = 0,
-                 double fy = 0, std::string xoffset = 0,
-                 std::string yoffset = 0);
+                 double fy = 0, int xoffset = 0,
+                 int yoffset = 0);
   void remove(const std::string &name);
 
 signals:
