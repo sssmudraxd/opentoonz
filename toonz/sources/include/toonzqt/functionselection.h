@@ -33,6 +33,7 @@ class TFrameHandle;
 class ColumnToCurveMapper {
 public:
   virtual TDoubleParam *getCurve(int columnIndex) const = 0;
+  virtual ~ColumnToCurveMapper() = default;
 };
 
 //-----------------------------------------------------------------------------
